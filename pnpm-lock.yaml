@@ -7,7 +7,7 @@ settings:
 
 overrides:
   '@shared/cache-store': workspace:*
-  '@shared/elastic': workspace:*
+  '@shared/persisted-logger': workspace:*
   '@shared/errors': workspace:*
   '@shared/grpc-client-manager': workspace:*
   '@shared/kafka-manager': workspace:*
@@ -61,7 +61,7 @@ importers:
         version: 2.8.6
       express:
         specifier: ^5.2.1
-        version: 5.3.0
+        version: 5.3.0(supports-color@5.5.0)
       jsonwebtoken:
         specifier: ^9.0.3
         version: 9.0.3
@@ -134,7 +134,7 @@ importers:
     dependencies:
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.2
-        version: 1.32.2(zod@4.6.7)
+        version: 1.32.2(supports-color@5.5.0)(zod@4.6.7)
       '@shared/logger':
         specifier: workspace:*
         version: link:../../../shared/logger
@@ -143,7 +143,7 @@ importers:
         version: link:../../../shared/otel
       express:
         specifier: ^5.2.1
-        version: 5.3.0
+        version: 5.3.0(supports-color@5.5.0)
       zod:
         specifier: ^4.0.0
         version: 4.6.7
@@ -480,7 +480,7 @@ importers:
         version: link:../../../shared/otel
       '@shared/persistent-logger':
         specifier: workspace:*
-        version: file:shared/persistent-logger
+        version: link:../../../shared/persistent-logger
       '@shared/pg-boss-manager':
         specifier: workspace:*
         version: link:../../../shared/pg-boss-manager
@@ -586,7 +586,7 @@ importers:
         version: link:../../../shared/otel
       '@shared/persistent-logger':
         specifier: workspace:*
-        version: file:shared/persistent-logger
+        version: link:../../../shared/persistent-logger
       '@shared/pg-boss-manager':
         specifier: workspace:*
         version: link:../../../shared/pg-boss-manager
@@ -680,7 +680,7 @@ importers:
         version: link:../../../shared/otel
       '@shared/persistent-logger':
         specifier: workspace:*
-        version: file:shared/persistent-logger
+        version: link:../../../shared/persistent-logger
       cookie-parser:
         specifier: ^1.4.7
         version: 1.4.7
@@ -689,7 +689,7 @@ importers:
         version: 2.8.6
       express:
         specifier: ^5.2.1
-        version: 5.3.0
+        version: 5.3.0(supports-color@5.5.0)
       jsonwebtoken:
         specifier: ^9.0.3
         version: 9.0.3
@@ -1035,7 +1035,7 @@ importers:
         version: link:../../../shared/otel
       '@shared/persistent-logger':
         specifier: workspace:*
-        version: file:shared/persistent-logger
+        version: link:../../../shared/persistent-logger
       '@shared/pg-boss-manager':
         specifier: workspace:*
         version: link:../../../shared/pg-boss-manager
@@ -1217,7 +1217,7 @@ importers:
     dependencies:
       '@elastic/elasticsearch':
         specifier: ^8.15.0
-        version: 8.19.2(supports-color@5.5.0)
+        version: 8.19.2
       '@opentelemetry/api':
         specifier: ^1.9.0
         version: 1.10.0
@@ -2248,12 +2248,6 @@ packages:
 
   '@protobufjs/utf8@1.1.2':
     resolution: {integrity: sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==}
-
-  '@shared/logger@file:shared/logger':
-    resolution: {directory: shared/logger, type: directory}
-
-  '@shared/persistent-logger@file:shared/persistent-logger':
-    resolution: {directory: shared/persistent-logger, type: directory}
 
   '@sinclair/typebox@0.34.52':
     resolution: {integrity: sha512-XiMQh7qqVlxZzcVD+kkGMNGMzcTrDMLWI7S4x7z1MkCkbDPrekpZXEUK0eZqZFMuHQg2a2DZOcDIh9o5v3Gonw==}
@@ -4712,15 +4706,15 @@ snapshots:
     dependencies:
       '@jridgewell/trace-mapping': 0.3.9
 
-  '@elastic/elasticsearch@8.19.2(supports-color@5.5.0)':
+  '@elastic/elasticsearch@8.19.2':
     dependencies:
-      '@elastic/transport': 8.11.0(supports-color@5.5.0)
+      '@elastic/transport': 8.11.0
       apache-arrow: 21.2.0
       tslib: 2.8.1
     transitivePeerDependencies:
       - supports-color
 
-  '@elastic/transport@8.11.0(supports-color@5.5.0)':
+  '@elastic/transport@8.11.0':
     dependencies:
       '@opentelemetry/api': 1.10.0
       '@opentelemetry/core': 2.12.0(@opentelemetry/api@1.10.0)
@@ -5063,7 +5057,7 @@ snapshots:
 
   '@js-sdsl/ordered-map@4.4.2': {}
 
-  '@modelcontextprotocol/sdk@1.32.2(zod@4.6.7)':
+  '@modelcontextprotocol/sdk@1.32.2(supports-color@5.5.0)(zod@4.6.7)':
     dependencies:
       '@hono/node-server': 2.1.9(hono@4.13.19)
       ajv: 8.20.0
@@ -5073,8 +5067,8 @@ snapshots:
       cross-spawn: 7.0.6
       eventsource: 3.0.7
       eventsource-parser: 3.1.1
-      express: 5.3.0
-      express-rate-limit: 8.7.5(express@5.3.0)
+      express: 5.3.0(supports-color@5.5.0)
+      express-rate-limit: 8.7.5(express@5.3.0)(supports-color@5.5.0)
       hono: 4.13.19
       jose: 6.2.18
       json-schema-typed: 8.0.2
@@ -5903,16 +5897,6 @@ snapshots:
 
   '@protobufjs/utf8@1.1.2': {}
 
-  '@shared/logger@file:shared/logger': {}
-
-  '@shared/persistent-logger@file:shared/persistent-logger':
-    dependencies:
-      '@elastic/elasticsearch': 8.19.2(supports-color@5.5.0)
-      '@opentelemetry/api': 1.10.0
-      '@shared/logger': file:shared/logger
-    transitivePeerDependencies:
-      - supports-color
-
   '@sinclair/typebox@0.34.52': {}
 
   '@sinonjs/commons@3.0.1':
@@ -6349,7 +6333,7 @@ snapshots:
 
   binary-extensions@2.3.0: {}
 
-  body-parser@2.4.0:
+  body-parser@2.4.0(supports-color@5.5.0):
     dependencies:
       bytes: 3.1.2
       content-type: 2.1.0
@@ -6688,18 +6672,18 @@ snapshots:
       jest-mock: 30.5.2
       jest-util: 30.5.1
 
-  express-rate-limit@8.7.5(express@5.3.0):
+  express-rate-limit@8.7.5(express@5.3.0)(supports-color@5.5.0):
     dependencies:
       debug: 4.4.3(supports-color@5.5.0)
-      express: 5.3.0
+      express: 5.3.0(supports-color@5.5.0)
       ip-address: 10.7.6
     transitivePeerDependencies:
       - supports-color
 
-  express@5.3.0:
+  express@5.3.0(supports-color@5.5.0):
     dependencies:
       accepts: 2.0.0
-      body-parser: 2.4.0
+      body-parser: 2.4.0(supports-color@5.5.0)
       content-disposition: 2.0.1
       content-type: 2.1.0
       cookie: 0.7.2
@@ -6709,7 +6693,7 @@ snapshots:
       encodeurl: 2.0.0
       escape-html: 1.0.3
       etag: 1.8.1
-      finalhandler: 2.1.1
+      finalhandler: 2.1.1(supports-color@5.5.0)
       fresh: 2.0.0
       http-errors: 2.0.1
       merge-descriptors: 2.0.0
@@ -6720,8 +6704,8 @@ snapshots:
       proxy-addr: 2.0.8
       qs: 6.16.1
       range-parser: 1.3.0
-      router: 2.2.0
-      send: 1.2.1
+      router: 2.2.0(supports-color@5.5.0)
+      send: 1.2.1(supports-color@5.5.0)
       serve-static: 2.2.1
       statuses: 2.0.2
       type-is: 2.1.0
@@ -6769,7 +6753,7 @@ snapshots:
     dependencies:
       to-regex-range: 5.0.1
 
-  finalhandler@2.1.1:
+  finalhandler@2.1.1(supports-color@5.5.0):
     dependencies:
       debug: 4.4.3(supports-color@5.5.0)
       encodeurl: 2.0.0
@@ -8065,7 +8049,7 @@ snapshots:
     dependencies:
       glob: 7.2.3
 
-  router@2.2.0:
+  router@2.2.0(supports-color@5.5.0):
     dependencies:
       debug: 4.4.3(supports-color@5.5.0)
       depd: 2.0.0
@@ -8095,7 +8079,7 @@ snapshots:
 
   semver@7.8.5: {}
 
-  send@1.2.1:
+  send@1.2.1(supports-color@5.5.0):
     dependencies:
       debug: 4.4.3(supports-color@5.5.0)
       encodeurl: 2.0.0
@@ -8121,7 +8105,7 @@ snapshots:
       encodeurl: 2.0.0
       escape-html: 1.0.3
       parseurl: 1.3.3
-      send: 1.2.1
+      send: 1.2.1(supports-color@5.5.0)
     transitivePeerDependencies:
       - supports-color
 
