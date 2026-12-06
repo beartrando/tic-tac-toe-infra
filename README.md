@@ -38,3 +38,6 @@ Prisma Client общий для всего workspace: каждый `prisma gener
 
 `make test` — jest всех пакетов со скриптом `test`: сервисы из docker compose — в их
 контейнерах, остальные пакеты (`services/infra/*`) — на хосте.
+
+`make check-layers` — `application/` сервисов не импортирует `infrastructure/`
+(правило слоёв, см. `docs/workflow/architecture.md`); выполняется перед `make test`.
