@@ -64,6 +64,9 @@
 [submodule "shared/grpc-client-manager"]
     path = shared/grpc-client-manager
     url = git@github.com:beartrando/shared-grpc-client-manager.git
+[submodule "shared/grpc-server"]
+    path = shared/grpc-server
+    url = git@github.com:beartrando/shared-grpc-server.git
 [submodule "shared/pg-boss-manager"]
     path = shared/pg-boss-manager
     url = git@github.com:beartrando/shared-pg-boss-manager.git
