@@ -20,7 +20,7 @@ env:
 
 jobs:
   build-and-push:
-    if: ${{ !contains(fromJSON('["dev", "uat"]'), github.event.client_payload.branch) }}
+    if: ${{ !contains(fromJSON('["dev"]'), github.event.client_payload.branch) }}
     environment: ${{ github.event.client_payload.branch }}
     runs-on: ubuntu-latest
     steps:
@@ -50,7 +50,7 @@ jobs:
       - name: Update shared folders
         env:
           BRANCH: ${{ github.event.client_payload.branch }}
-          SHARED_MODULES: "cache-store errors grpc-client-manager kafka-manager logger otel persistent-logger pg-boss-manager state-store timer"
+          SHARED_MODULES: "cache-store errors grpc-client-manager grpc-server kafka-manager logger otel persistent-logger pg-boss-manager state-store timer"
         run: |
           for dir in $SHARED_MODULES; do
             git -C "shared/$dir" fetch origin
