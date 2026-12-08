@@ -192,7 +192,7 @@ jobs:
 
   trigger-cleanup:
     needs: push-branch-tag
-    if: ${{ !cancelled() && needs.push-branch-tag.result == 'success' }}
+    if: ${{ !cancelled() && needs.push-branch-tag.result == 'success' && github.event.client_payload.branch == 'dev' }}
     environment: ${{ github.event.client_payload.branch }}
     runs-on: ubuntu-latest
     steps:
