@@ -123,8 +123,6 @@ jobs:
           docker push ghcr.io/${{ github.event.client_payload.repo }}/predeploy:${{ github.event.client_payload.sha }}
           docker push ghcr.io/${{ github.event.client_payload.repo }}/predeploy:latest
 
-  # Тег ветки (dev/uat/prod) и версии ставится на образ, собранный на dev из того же коммита.
-  # Для uat/prod build-and-push пропускается: образ не пересобирается, а продвигается.
   push-branch-tag:
     needs: build-and-push
     if: ${{ !cancelled() && needs.build-and-push.result != 'failure' }}
@@ -159,7 +157,7 @@ jobs:
 
   trigger-deploy:
     needs: push-branch-tag
-    if: ${{ !cancelled() && needs.push-branch-tag.result == 'success' && github.event.client_payload.branch == 'uat' }}
+    if: ${{ !cancelled() && needs.push-branch-tag.result == 'success' && github.event.client_payload.branch == 'prod' }}
     environment: ${{ github.event.client_payload.branch }}
     runs-on: ubuntu-latest
     steps:
