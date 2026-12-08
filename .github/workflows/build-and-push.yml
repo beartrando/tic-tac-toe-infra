@@ -157,7 +157,7 @@ jobs:
 
   trigger-deploy:
     needs: push-branch-tag
-    if: ${{ !cancelled() && needs.push-branch-tag.result == 'success' && (github.event.client_payload.branch == 'uat' || github.event.client_payload.branch == 'prod') }}
+    if: ${{ !cancelled() && needs.push-branch-tag.result == 'success' && (github.event.client_payload.branch == 'disable_uat' || github.event.client_payload.branch == 'prod') }}
     environment: ${{ github.event.client_payload.branch }}
     runs-on: ubuntu-latest
     steps:
