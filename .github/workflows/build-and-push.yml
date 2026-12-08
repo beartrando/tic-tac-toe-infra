@@ -20,7 +20,7 @@ env:
 
 jobs:
   build-and-push:
-    if: ${{ !contains(fromJSON('["dev"]'), github.event.client_payload.branch) }}
+    if: ${{ github.event.client_payload.branch == 'dev' }}
     environment: ${{ github.event.client_payload.branch }}
     runs-on: ubuntu-latest
     steps:
@@ -95,9 +95,6 @@ jobs:
             -f "${{ steps.checkout-service.outputs.path }}/Dockerfile" .
 
           docker tag ghcr.io/${{ github.event.client_payload.repo }}/service:${{ github.event.client_payload.version }} \
-            ghcr.io/${{ github.event.client_payload.repo }}/service:${{ github.event.client_payload.branch }}
-
-          docker tag ghcr.io/${{ github.event.client_payload.repo }}/service:${{ github.event.client_payload.version }} \
             ghcr.io/${{ github.event.client_payload.repo }}/service:latest
 
           docker tag ghcr.io/${{ github.event.client_payload.repo }}/service:${{ github.event.client_payload.version }} \
@@ -110,61 +107,81 @@ jobs:
             -f "${{ steps.checkout-service.outputs.path }}/Dockerfile" .
 
           docker tag ghcr.io/${{ github.event.client_payload.repo }}/predeploy:${{ github.event.client_payload.version }} \
-            ghcr.io/${{ github.event.client_payload.repo }}/predeploy:${{ github.event.client_payload.branch }}
-
-          docker tag ghcr.io/${{ github.event.client_payload.repo }}/predeploy:${{ github.event.client_payload.version }} \
             ghcr.io/${{ github.event.client_payload.repo }}/predeploy:latest
 
           docker tag ghcr.io/${{ github.event.client_payload.repo }}/predeploy:${{ github.event.client_payload.version }} \
             ghcr.io/${{ github.event.client_payload.repo }}/predeploy:${{ github.event.client_payload.sha }}
 
-
       - name: Push image
         run: |
           echo "${{ secrets.GH_PAT }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
           docker push ghcr.io/${{ github.event.client_payload.repo }}/service:${{ github.event.client_payload.version }}
-          docker push ghcr.io/${{ github.event.client_payload.repo }}/service:${{ github.event.client_payload.branch }}
           docker push ghcr.io/${{ github.event.client_payload.repo }}/service:${{ github.event.client_payload.sha }}
           docker push ghcr.io/${{ github.event.client_payload.repo }}/service:latest
 
           docker push ghcr.io/${{ github.event.client_payload.repo }}/predeploy:${{ github.event.client_payload.version }}
-          docker push ghcr.io/${{ github.event.client_payload.repo }}/predeploy:${{ github.event.client_payload.branch }}
           docker push ghcr.io/${{ github.event.client_payload.repo }}/predeploy:${{ github.event.client_payload.sha }}
           docker push ghcr.io/${{ github.event.client_payload.repo }}/predeploy:latest
+          
+          
+          
 
 
-#  trigger-deploy:
-#    if: ${{ success() && github.event.client_payload.branch == 'uat' }}
-#    needs: build-and-push
-#    environment: ${{ github.event.client_payload.branch }}
-#    runs-on: ubuntu-latest
-#    steps:
-#      - name: Build info
-#        run: |
-#          echo "=== Build info ==="
-#          echo "service: ${{ github.event.client_payload.service }}"
-#          echo "repo: ${{ github.event.client_payload.repo }}"
-#          echo "branch: ${{ github.event.client_payload.branch }}"
-#          echo "version: ${{ github.event.client_payload.version }}"
-#          echo "sha: ${{ github.event.client_payload.sha }}"
-#          echo "=== End ==="
-#
-#      - name: Trigger deploy
-#        uses: peter-evans/repository-dispatch@v3
-#        with:
-#          token: ${{ secrets.GH_PAT }}
-#          repository: ${{ github.repository }}
-#          event-type: deploy-ssh-docker-compose
-#          #          event-type: deploy-gke
-#          #          event-type: deploy-ssh-k8e
-#          client-payload: |
-#            {
-#              "service": "${{ github.event.client_payload.service }}",
-#              "repo": "${{ github.event.client_payload.repo }}",
-#              "branch": "${{ github.event.client_payload.branch }}",
-#              "version": "${{ github.event.client_payload.version }}",
-#              "sha": "${{ github.event.client_payload.sha }}"
-#            }
+  push-branch-tag:
+    environment: ${{ github.event.client_payload.branch }}
+    runs-on: ubuntu-latest
+    steps:
+
+      - name: Build Docker image
+        run: |
+          docker tag ghcr.io/${{ github.event.client_payload.repo }}/service:${{ github.event.client_payload.version }} \
+            ghcr.io/${{ github.event.client_payload.repo }}/service:${{ github.event.client_payload.branch }}
+
+
+          docker tag ghcr.io/${{ github.event.client_payload.repo }}/predeploy:${{ github.event.client_payload.version }} \
+            ghcr.io/${{ github.event.client_payload.repo }}/predeploy:${{ github.event.client_payload.branch }}
+
+      - name: Push image
+        run: |
+          echo "${{ secrets.GH_PAT }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker push ghcr.io/${{ github.event.client_payload.repo }}/service:${{ github.event.client_payload.branch }}
+
+          docker push ghcr.io/${{ github.event.client_payload.repo }}/predeploy:${{ github.event.client_payload.branch }}
+
+
+  trigger-deploy:
+#    if: false
+    if: ${{ success() && github.event.client_payload.branch == 'uat' }}
+    needs: build-and-push
+    environment: ${{ github.event.client_payload.branch }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build info
+        run: |
+          echo "=== Build info ==="
+          echo "service: ${{ github.event.client_payload.service }}"
+          echo "repo: ${{ github.event.client_payload.repo }}"
+          echo "branch: ${{ github.event.client_payload.branch }}"
+          echo "version: ${{ github.event.client_payload.version }}"
+          echo "sha: ${{ github.event.client_payload.sha }}"
+          echo "=== End ==="
+
+      - name: Trigger deploy
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.GH_PAT }}
+          repository: ${{ github.repository }}
+          event-type: deploy-ssh-docker-compose
+          #          event-type: deploy-gke
+          #          event-type: deploy-ssh-k8e
+          client-payload: |
+            {
+              "service": "${{ github.event.client_payload.service }}",
+              "repo": "${{ github.event.client_payload.repo }}",
+              "branch": "${{ github.event.client_payload.branch }}",
+              "version": "${{ github.event.client_payload.version }}",
+              "sha": "${{ github.event.client_payload.sha }}"
+            }
 
   trigger-cleanup:
     needs: build-and-push
