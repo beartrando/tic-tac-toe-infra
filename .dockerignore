@@ -1,1 +1,28 @@
+# Build context is the monorepo root. Per-service .dockerignore files therefore
+# do not apply to these builds.
+.git
+**/.git
+**/.git/**
+node_modules
+**/node_modules
+.pnpm-store
+**/.pnpm-store
+.turbo
+**/.turbo
+dist
+**/dist
+.env
+**/.env
+.env.*
+**/.env.*
+.npmrc
+**/.npmrc
+*.log
+**/*.log
+.dart_tool
+**/.dart_tool
+build
+**/build
+coverage
+**/coverage
 services/infra/postgres/data
