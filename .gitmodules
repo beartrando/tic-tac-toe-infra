@@ -89,6 +89,9 @@
 [submodule "docs/workflow"]
     path = docs/workflow
     url = git@github.com:beartrando/workflow.git
+[submodule "docs/tasks"]
+    path = docs/tasks
+    url = git@github.com:beartrando/tic-tac-toe-tasks.git
 
 [submodule "proto"]
     path = proto
